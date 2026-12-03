@@ -1,0 +1,46 @@
+/* CAS.09 design tokens. Primitives first, semantic tokens second. */
+:root {
+  --ivory: #edeae4;
+  --paper: #f6f4ef;
+  --bone: #e3dfd6;
+  --stone: #cbc7bc;
+  --smoke: #8d8b84;
+  --graphite: #5e5c56;
+  --charcoal: #1b1b19;
+  --ink: #0d0d0c;
+  --ash: #a4a199;
+
+  --gutter: clamp(1rem, 2.4vw, 2.5rem);
+  --container: 120rem;
+  --bar-h: 2rem;
+  --header-h: 3.5rem;
+  --section-y: clamp(5rem, 11vw, 12rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 900ms;
+  --duration-slower: 1300ms;
+}
+
+:root,
+[data-surface='light'] {
+  --bg: var(--ivory);
+  --bg-raised: var(--paper);
+  --bg-sunken: var(--bone);
+  --fg: var(--ink);
+  --fg-muted: var(--graphite);
+  --line: color-mix(in oklab, var(--ink) 18%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 50%, transparent);
+}
+
+[data-surface='dark'] {
+  --bg: var(--ink);
+  --bg-raised: var(--charcoal);
+  --bg-sunken: #000;
+  --fg: var(--ivory);
+  --fg-muted: var(--ash);
+  --line: color-mix(in oklab, var(--ivory) 20%, transparent);
+  --line-strong: color-mix(in oklab, var(--ivory) 55%, transparent);
+}

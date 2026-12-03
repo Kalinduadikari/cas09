@@ -1,0 +1,52 @@
+/* Motion conventions: expo-out for entrances, in-out for wipes. Durations via tokens. */
+
+/* ── Intro (pure CSS so it can never get stuck) ── */
+html { --intro: 0s; }
+html[data-intro='play'] { --intro: 2.1s; }
+.loader { display: none; }
+html[data-intro='play'] .loader {
+  display: grid; position: fixed; inset: 0; z-index: 120; background: var(--ink); color: var(--ivory);
+  pointer-events: none; animation: curtain 0.9s var(--ease-in-out) 1.7s forwards;
+}
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.loader__count { --n: 0; counter-reset: n var(--n); animation: count 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.1s forwards; }
+.loader__count::after { content: counter(n); }
+.loader__bar { transform-origin: left; animation: bar 1.5s cubic-bezier(0.5, 0, 0.2, 1) 0.1s both; }
+@keyframes count { to { --n: 100; } }
+@keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes curtain { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+.loader { clip-path: inset(0); }
+
+/* Hero entrances */
+.enter-up { animation: enter-up 1.3s var(--ease-out) calc(var(--intro) + var(--d, 0s)) both; }
+.enter-fade { animation: enter-fade 1.4s ease calc(var(--intro) + var(--d, 0s)) both; }
+.enter-mask { animation: enter-mask 1.5s var(--ease-in-out) calc(var(--intro) + var(--d, 0s)) both; }
+.enter-mask > * { animation: enter-zoom 2.2s var(--ease-out) calc(var(--intro) + var(--d, 0s)) both; }
+@keyframes enter-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes enter-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes enter-mask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes enter-zoom { from { transform: scale(1.25); } to { transform: scale(1); } }
+
+/* Marquee */
+.marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { --intro: 0s !important; }
+  html[data-intro='play'] .loader { display: none; }
+  .marquee__track { animation: none; }
+  .enter-up, .enter-fade, .enter-mask, .enter-mask > * { animation: none; }
+}
+
+.flat .stitch { stroke-dasharray: 3 4; }
+
+/* Drawers (native <dialog>) */
+dialog.drawer { margin: 0; height: 100dvh; max-height: 100dvh; width: min(30rem, 100vw); inset: 0 0 0 auto; transform: translateX(100%); transition: transform 0.55s var(--ease-out); overscroll-behavior: contain; }
+dialog.drawer[data-side='left'] { inset: 0 auto 0 0; transform: translateX(-100%); }
+dialog.drawer[data-side='full'] { width: 100vw; inset: 0; transform: translateY(-100%); }
+dialog.drawer[data-state='open'] { transform: none; }
+dialog.drawer::backdrop { opacity: 0; transition: opacity 0.55s var(--ease-out); }
+dialog.drawer[data-state='open']::backdrop { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { dialog.drawer, dialog.drawer::backdrop { transition: none; } }
+
